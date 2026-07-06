@@ -1,0 +1,14 @@
+{
+  "title": "Acme — Human Blockers",
+  "out": "output.html",
+  "taskFile": "HUMAN_TASK.md",
+  "projects": [
+    { "name": "Checkout Flow", "path": "checkout-flow" },
+    { "name": "Mobile App", "path": "mobile-app" },
+    { "name": "Data Pipeline", "path": "data-pipeline" }
+  ],
+  "terminal": {
+    "enabled": false,
+    "url": "http://127.0.0.1:7681"
+  }
+}

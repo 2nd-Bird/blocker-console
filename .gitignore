@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+# Generated dashboards (regenerate from HUMAN_TASK.md sources)
+blocker-console.html
+examples/output.html

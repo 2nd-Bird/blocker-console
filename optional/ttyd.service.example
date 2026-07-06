@@ -1,0 +1,28 @@
+# Optional embedded terminal for blocker-console (Linux / WSL, systemd --user).
+#
+# The dashboard works fully WITHOUT this. This only adds an in-page terminal so
+# you can talk to the coding agent in a blocked project without leaving the tab.
+#
+# Requires: ttyd (https://github.com/tsl0922/ttyd) and tmux.
+#   Debian/Ubuntu:  sudo apt install ttyd tmux
+#   macOS (brew):   brew install ttyd tmux   (run ttyd directly, not via systemd)
+#
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp ttyd.service.example ~/.config/systemd/user/ttyd.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now ttyd.service
+#
+# Then set "terminal": { "enabled": true, "url": "http://127.0.0.1:7681" } in your config.
+# Bound to 127.0.0.1 only — do not expose this port to a network.
+
+[Unit]
+Description=ttyd terminal for blocker-console (tmux session "work")
+After=default.target
+
+[Service]
+ExecStart=/usr/bin/ttyd -W -p 7681 -i 127.0.0.1 tmux new -A -s work
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
